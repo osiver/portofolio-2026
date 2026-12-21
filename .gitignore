@@ -1,0 +1,11 @@
+node_modules/
+.astro/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+private/
+public/assets/aistudio/

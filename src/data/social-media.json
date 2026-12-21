@@ -1,0 +1,235 @@
+{
+  "kicker": "04C // SOCIAL MEDIA MANAGEMENT & CONTENT CREATOR",
+  "headline": "KONTEN KREATIF & KAMPANYE DIGITAL",
+  "description": "Produksi serial video pendek edukasi, manajemen akun brand, strategi retensi audiens, dan eksplorasi visual AI generatif.",
+  "frames": [
+    {
+      "id": "sm-01",
+      "number": "01",
+      "tag": "TIKTOK & REELS · EDUKASI",
+      "title": "BELAJAR BERSAMA ONILINK",
+      "caption": "Serial video pendek semi-review untuk menjaga retensi audiens & konversi organik.",
+      "image": "/images/research/studio-workspace.jpg"
+    },
+    {
+      "id": "sm-02",
+      "number": "02",
+      "tag": "BRAND CAMPAIGN · VISUAL",
+      "title": "REBRANDING @ONILINKOFFICIAL",
+      "caption": "Perumusan slogan kampanye, feed visual, dan materi promosi lintas kanal.",
+      "image": "/images/projects/onilink-packaging.jpg"
+    },
+    {
+      "id": "sm-03",
+      "number": "03",
+      "tag": "AI GENERATIVE · DREAMINA",
+      "title": "Cloudpedia.id",
+      "caption": "Integrasi AI generatif Dreamina & TTS untuk visual storytelling kampanye.",
+      "image": "/images/projects/Claudpedia/Seach Domain-Add.jpg"
+    },
+    {
+      "id": "sm-04",
+      "number": "04",
+      "tag": "E-COMMERCE · LIVE OBS",
+      "title": "LIVE STREAMING MULTI-CAM",
+      "caption": "Host live marketing & siaran multi-kamera OBS untuk @AgungStore.id.",
+      "image": "/images/projects/myinternusa-crm.jpg"
+    },
+    {
+      "id": "sm-05",
+      "number": "05",
+      "tag": "DIGITAL ADS · DISPLAY",
+      "title": "KONTEN PROMOSI ISP & CLOUD",
+      "caption": "Desain carousel, banner kampanye, dan motion graphics produk digital.",
+      "image": "/images/projects/cloudpedia-ui.jpg"
+    },
+    {
+      "id": "sm-06",
+      "number": "06",
+      "tag": "3D VISUAL · ART",
+      "title": "EKSPLORASI GLASSMORPHISM 3D",
+      "caption": "Aset visual futuristik untuk kampanye media sosial dan header digital.",
+      "image": "/images/profile/hero-glass-object.jpg"
+    },
+    {
+      "id": "sm-07",
+      "number": "07",
+      "tag": "WEB & POS · PROMO",
+      "title": "KEDAIPAY POS SHOWCASE",
+      "caption": "Konten promosi produk aplikasi kasir POS & pembayaran digital UMKM.",
+      "image": "/images/projects/kedaipay-demo.png"
+    },
+    {
+      "id": "sm-08",
+      "number": "08",
+      "tag": "VIDEO & MOTION",
+      "title": "PRODUKSI KONTEN STUDIO",
+      "caption": "Alur produksi video pendek, motion graphics, dan audio sync.",
+      "image": "/images/research/studio-workspace.jpg"
+    }
+  ],
+  "collageItems": [
+    {
+      "id": "col-idnet-oxynet",
+      "tag": "SOCIAL MEDIA ISP",
+      "title": "Sosial Manajemen ISP (@idnet.official & Oxynet)",
+      "caption": "Koleksi desain poster promosi layanan internet fiber optik & kampanye media sosial.",
+      "image": "/images/projects/Sosial Media Managemen/IDNET_Social_Poster_Collage_01.jpg",
+      "handle": "@idnet.official",
+      "feedLabel": "IDNET & Oxynet · Instagram Feed",
+      "galleryImages": [
+        "/images/projects/Sosial Media Managemen/IDNET_Social_Poster_Collage_01.jpg",
+        "/images/projects/Sosial Media Managemen/IDNET_Social_Poster_Collage_02.jpg",
+        "/images/projects/Sosial Media Managemen/IDNET_Social_Poster_Collage_03.jpg",
+        "/images/projects/Sosial Media Managemen/IDNET_Social_Poster_Collage_04.jpg",
+        "/images/projects/Sosial Media Managemen/IDNET_Social_Poster_Collage_05.jpg"
+      ],
+      "stats": [
+        {
+          "value": "5+",
+          "label": "Koleksi Kolase Poster"
+        },
+        {
+          "value": "2",
+          "label": "Brand ISP (@idnet & Oxynet)"
+        },
+        {
+          "value": "1",
+          "label": "Cohesive Visual Identity"
+        }
+      ]
+    },
+    {
+      "id": "col-01",
+      "tag": "TIKTOK & REELS",
+      "title": "Belajar Bersama Onilink Ep. 01",
+      "caption": "Konten edukasi semi-review produk jaringan untuk retensi audiens.",
+      "image": "/images/research/studio-workspace.jpg",
+      "handle": "@onilinkofficial",
+      "feedLabel": "Onilink · TikTok & Instagram Reels",
+      "galleryImages": [
+        "/images/research/studio-workspace.jpg",
+        "/images/projects/onilink-packaging.jpg",
+        "/images/research/contact-prism.jpg",
+        "/images/projects/cloudpedia-ui.jpg",
+        "/images/projects/myinternusa-crm.jpg",
+        "/images/profile/hero-glass-object.jpg",
+        "/images/projects/kedaipay-demo.png",
+        "/images/research/studio-workspace.jpg"
+      ],
+      "stats": [
+        {
+          "value": "15+",
+          "label": "Video & Carousel"
+        },
+        {
+          "value": "1",
+          "label": "Content Pillar"
+        },
+        {
+          "value": "1",
+          "label": "Cohesive Visual Identity"
+        }
+      ]
+    },
+    {
+      "id": "col-02",
+      "tag": "BRAND CAMPAIGN",
+      "title": "Rebranding @Onilinkofficial",
+      "caption": "Identitas visual baru & kemasan produk manufaktur.",
+      "image": "/images/projects/onilink-packaging.jpg",
+      "handle": "@onilinkofficial",
+      "feedLabel": "Onilink · Brand & Packaging Feed",
+      "galleryImages": [
+        "/images/projects/onilink-packaging.jpg",
+        "/images/research/contact-prism.jpg",
+        "/images/research/studio-workspace.jpg",
+        "/images/profile/hero-glass-object.jpg",
+        "/images/projects/cloudpedia-ui.jpg",
+        "/images/projects/myinternusa-crm.jpg",
+        "/images/projects/onilink-packaging.jpg",
+        "/images/research/studio-workspace.jpg"
+      ],
+      "stats": [
+        {
+          "value": "20+",
+          "label": "Post & Packaging"
+        },
+        {
+          "value": "1",
+          "label": "Typography Style"
+        },
+        {
+          "value": "1",
+          "label": "Cohesive Brand Guideline"
+        }
+      ]
+    },
+    {
+      "id": "col-03",
+      "tag": "AI GENERATIVE",
+      "title": "Eksplorasi Dreamina AI & 3D",
+      "caption": "Konsep visual felt art dan 3D untuk kampanye media sosial.",
+      "image": "/images/research/contact-prism.jpg",
+      "handle": "",
+      "feedLabel": "",
+      "galleryImages": [],
+      "stats": []
+    },
+    {
+      "id": "col-04",
+      "tag": "LIVE STREAMING",
+      "title": "Setup Multi-Cam OBS @AgungStore.id",
+      "caption": "Siaran langsung interaktif untuk konversi penjualan marketplace.",
+      "image": "/images/projects/myinternusa-crm.jpg",
+      "handle": "",
+      "feedLabel": "",
+      "galleryImages": [],
+      "stats": []
+    },
+    {
+      "id": "col-05",
+      "tag": "DIGITAL ADS",
+      "title": "Kampanye Cloudpedia Hosting",
+      "caption": "Visual promosi layanan cloud hosting & domain.",
+      "image": "/images/projects/cloudpedia-ui.jpg",
+      "handle": "",
+      "feedLabel": "",
+      "galleryImages": [],
+      "stats": []
+    },
+    {
+      "id": "col-06",
+      "tag": "3D VISUAL",
+      "title": "Eksplorasi Glassmorphism 3D",
+      "caption": "Aset visual futuristik untuk header & feed kampanye.",
+      "image": "/images/profile/hero-glass-object.jpg",
+      "handle": "",
+      "feedLabel": "",
+      "galleryImages": [],
+      "stats": []
+    },
+    {
+      "id": "col-07",
+      "tag": "UI/UX & WEB",
+      "title": "KedaiPay POS Showcase",
+      "caption": "Promosi visual aplikasi kasir POS & manajemen outlet.",
+      "image": "/images/projects/kedaipay-demo.png",
+      "handle": "",
+      "feedLabel": "",
+      "galleryImages": [],
+      "stats": []
+    },
+    {
+      "id": "col-08",
+      "tag": "CREATIVE STUDIO",
+      "title": "Produksi Konten & Motion",
+      "caption": "Alur produksi video pendek, audio sync, dan motion graphics.",
+      "image": "/images/research/studio-workspace.jpg",
+      "handle": "",
+      "feedLabel": "",
+      "galleryImages": [],
+      "stats": []
+    }
+  ]
+}

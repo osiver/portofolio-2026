@@ -1,0 +1,1175 @@
+---
+import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Code2, ExternalLink, Globe, Lock, Pause, Play, X } from '@lucide/astro';
+import { normalizeMediaUrl } from '../lib/content';
+import type { ProjectItem, RepoShowcaseItem, SocialMediaShowcase } from '../schemas/content-schema';
+
+interface Props {
+  projects: ProjectItem[];
+  repos?: RepoShowcaseItem[];
+  socialMedia?: SocialMediaShowcase;
+}
+
+const { projects, repos = [], socialMedia } = Astro.props;
+const featuredRepos = repos.filter((r) => r.featured);
+const featuredProjects = projects.filter((p) => p.featured);
+const categories = [
+  'semua',
+  ...Array.from(new Set(featuredProjects.map((p) => p.category))),
+];
+
+const videoCategories = [
+  {
+    id: 'social-media-design',
+    index: '01',
+    title: 'SOCIAL MEDIA DESIGN',
+    subtitle: '@idnet.official & @Onilinkofficial — Visual Campaign',
+    videoSrc: '/videos/social-media-design.mp4',
+    poster: '/images/projects/Sosial%20Media%20Managemen/IDNET_Social_Poster_Collage_01.jpg',
+  },
+  {
+    id: 'motion-graphics',
+    index: '02',
+    title: 'MOTION GRAPHICS',
+    subtitle: 'Konten Edukasi, Video Review & Live OBS Production',
+    videoSrc: '/videos/motion-graphics.mp4',
+    poster: '/images/research/studio-workspace.jpg',
+  },
+];
+
+function getProjectImage(id: string): { src: string; alt: string } {
+  switch (id) {
+    case 'cloudpedia-uiux':
+      return {
+        src: '/images/projects/cloudpedia-ui.jpg',
+        alt: 'Pratinjau UI/UX Cloudpedia pada layar laptop modern',
+      };
+    case 'my-internusa-crm-app':
+      return {
+        src: '/images/projects/myinternusa-crm.jpg',
+        alt: 'Pratinjau Web CRM dan Aplikasi Mobile My Internusa',
+      };
+    case 'onilink-rebranding-packaging':
+      return {
+        src: '/images/projects/onilink-packaging.jpg',
+        alt: 'Desain kemasan fisik dan rebranding produk Onilink',
+      };
+    case 'jartaplok-sop-noc-2024':
+      return {
+        src: '/images/research/contact-prism.jpg',
+        alt: 'Visual arsitektur infrastruktur jaringan NOC dan kesiapan teknis JARTAPLOK',
+      };
+    default:
+      return {
+        src: '/images/research/studio-workspace.jpg',
+        alt: 'Dokumentasi lingkungan produksi kreatif dan teknis',
+      };
+  }
+}
+
+function getProjectGallery(project: ProjectItem): { src: string; title: string; caption: string }[] {
+  if (project.gallery && project.gallery.length > 0) {
+    return project.gallery.map((g) => ({
+      src: normalizeMediaUrl(g.src),
+      title: g.title,
+      caption: g.caption ?? '',
+    }));
+  }
+  const fallback = getProjectImage(project.id);
+  return [
+    {
+      src: fallback.src,
+      title: project.title,
+      caption: fallback.alt,
+    },
+  ];
+}
+
+function padTwo(num: number): string {
+  return num < 10 ? `0${num}` : String(num);
+}
+
+const totalCountLabel = padTwo(featuredProjects.length);
+---
+
+<section id="proyek" data-reveal class="blueshift-reveal overflow-x-clip py-20 sm:py-28">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+      <div class="max-w-2xl">
+        <p data-motion="subheading" class="font-mono text-xs font-medium tracking-wider text-[#16D9F7]">
+          — [ 04 ] PROYEK &amp; STUDI KASUS PILIHAN
+        </p>
+        <h2
+          data-motion="heading"
+          class="blueshift-silver-gradient mt-2 font-display text-3xl font-bold tracking-[-0.03em] sm:text-5xl"
+          style="text-wrap: balance;"
+        >
+          PROYEK TERPILIH
+        </h2>
+        <p data-motion="text" class="mt-3 text-sm leading-relaxed text-[#9DAAC4]">
+          Karya unggulan dalam desain UI/UX, rebranding &amp; packaging produk, produksi konten edukasi, serta standardisasi infrastruktur NOC.
+        </p>
+      </div>
+
+      <div data-motion="subheading" data-motion-delay="2" class="flex max-w-xl flex-wrap items-center gap-1.5 lg:justify-end">
+        {
+          categories.map((cat, idx) => (
+            <button
+              type="button"
+              data-project-cat={cat}
+              class={`rounded-full border px-3.5 py-1.5 font-mono text-[11px] font-medium transition-all duration-300 active:scale-95 whitespace-nowrap shrink-0 cursor-pointer ${
+                idx === 0
+                  ? 'border-[#176BFF] bg-[#176BFF] text-[#F5F7FF] shadow-[0_0_16px_-4px_rgba(23,107,255,0.7)]'
+                  : 'border-[#263653]/80 bg-[#07132B]/75 text-[#9DAAC4] hover:border-[#16D9F7]/50 hover:text-[#F5F7FF]'
+              }`}
+            >
+              {cat === 'semua' ? 'Semua' : cat}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Sticky Stacking Overlay Showcases -->
+    <div id="projects-stack" class="mt-14 space-y-12 sm:space-y-16 lg:space-y-24 pb-8">
+      {
+        featuredProjects.map((project, index) => {
+          const gallery = getProjectGallery(project);
+          const itemIndexLabel = padTwo(index + 1);
+          const primaryOutcome =
+            project.outcomes[0] ?? project.deliverables[0] ?? project.role;
+          const stickyTopPx = 80 + index * 10;
+
+          return (
+            <article
+              data-project-card
+              data-project-index={index}
+              data-project-category={project.category}
+              style={`--sticky-top: ${stickyTopPx}px; z-index: ${index + 1};`}
+              class="project-stack-card grid grid-cols-1 items-start gap-7 rounded-3xl border border-[#263653] bg-[#060E26]/95 p-5 shadow-[0_-22px_54px_-18px_rgba(3,7,25,0.98),0_26px_64px_-24px_rgba(23,107,255,0.28)] backdrop-blur-xl transition-colors duration-300 will-change-transform sm:p-6 lg:sticky lg:top-[var(--sticky-top)] lg:grid-cols-12 lg:gap-10 lg:p-7"
+            >
+              <!-- Left: Multi-Image Project Gallery with Glowing Cyan Corner Brackets & Captions -->
+              <div class="lg:col-span-6" data-gallery-root={project.id} data-gallery-count={gallery.length}>
+                <div class="relative p-2.5 sm:p-3">
+                  <div
+                    aria-hidden="true"
+                    class="pointer-events-none absolute -inset-4 rounded-3xl bg-[#176BFF]/14 blur-2xl"
+                  />
+
+                  <span
+                    aria-hidden="true"
+                    class="pointer-events-none absolute top-0 left-0 z-10 h-6 w-6 border-t-2 border-l-2 border-[#16D9F7]"
+                  />
+                  <span
+                    aria-hidden="true"
+                    class="pointer-events-none absolute right-0 bottom-0 z-10 h-6 w-6 border-r-2 border-b-2 border-[#16D9F7]"
+                  />
+
+                  <div class="relative aspect-[16/11] overflow-hidden rounded-2xl border border-[#263653] bg-[#030719] shadow-[0_24px_60px_-24px_rgba(3,7,25,0.95)]">
+                    {gallery.map((item, gIdx) => (
+                      <img
+                        src={item.src}
+                        alt={item.title}
+                        data-gallery-slide={gIdx}
+                        data-slide-title={item.title}
+                        data-slide-caption={item.caption}
+                        referrerpolicy="no-referrer"
+                        loading={index === 0 && gIdx === 0 ? 'eager' : 'lazy'}
+                        class={`h-full w-full object-cover transition-all duration-300 hover:scale-[1.03] ${
+                          gIdx === 0 ? 'block' : 'hidden'
+                        }`}
+                      />
+                    ))}
+
+                    <div
+                      aria-hidden="true"
+                      class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#030719]/80 via-transparent to-transparent"
+                    />
+
+                    <div class="absolute bottom-3.5 left-3.5 rounded-md border border-[#F5F7FF]/15 bg-[#030719]/80 px-3 py-1 font-mono text-[11px] text-[#F5F7FF] backdrop-blur-md tabular-nums">
+                      {itemIndexLabel} / {totalCountLabel} — {project.category.toUpperCase()}
+                    </div>
+
+                    {gallery.length > 1 && (
+                      <>
+                        <div
+                          data-gallery-counter
+                          class="absolute top-3.5 right-3.5 rounded-md border border-[#16D9F7]/30 bg-[#030719]/80 px-2.5 py-1 font-mono text-[11px] text-[#16D9F7] backdrop-blur-md tabular-nums"
+                        >
+                          01 / {padTwo(gallery.length)}
+                        </div>
+                        <button
+                          type="button"
+                          data-gallery-prev
+                          aria-label="Gambar sebelumnya"
+                          class="absolute top-1/2 left-3 -translate-y-1/2 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#F5F7FF]/20 bg-[#030719]/75 text-[#F5F7FF] backdrop-blur-md transition hover:border-[#16D9F7] hover:text-[#16D9F7] cursor-pointer"
+                        >
+                          <ChevronLeft class="h-4 w-4" aria-hidden="true" />
+                        </button>
+                        <button
+                          type="button"
+                          data-gallery-next
+                          aria-label="Gambar berikutnya"
+                          class="absolute top-1/2 right-3 -translate-y-1/2 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#F5F7FF]/20 bg-[#030719]/75 text-[#F5F7FF] backdrop-blur-md transition hover:border-[#16D9F7] hover:text-[#16D9F7] cursor-pointer"
+                        >
+                          <ChevronRight class="h-4 w-4" aria-hidden="true" />
+                        </button>
+                      </>
+                    )}
+                  </div>
+                </div>
+
+                <!-- Image Title & Short Caption Below -->
+                <div class="mt-3 rounded-xl border border-[#263653]/80 bg-[#07132B]/70 px-4 py-3 backdrop-blur-sm">
+                  <div class="flex items-start justify-between gap-3">
+                    <div class="min-w-0">
+                      <p data-gallery-title class="text-sm font-semibold text-[#F5F7FF] truncate">
+                        {gallery[0]?.title}
+                      </p>
+                      <p data-gallery-caption class="mt-0.5 text-xs leading-relaxed text-[#9DAAC4]">
+                        {gallery[0]?.caption}
+                      </p>
+                    </div>
+                  </div>
+
+                  {gallery.length > 1 && (
+                    <div class="mt-3 flex flex-wrap gap-2 border-t border-dashed border-[#263653] pt-2.5">
+                      {gallery.map((item, gIdx) => (
+                        <button
+                          type="button"
+                          data-gallery-thumb={gIdx}
+                          aria-label={`Lihat gambar ${gIdx + 1}: ${item.title}`}
+                          class={`group relative h-11 w-16 overflow-hidden rounded-lg border transition cursor-pointer ${
+                            gIdx === 0
+                              ? 'border-[#16D9F7] ring-2 ring-[#16D9F7]/30'
+                              : 'border-[#263653] opacity-65 hover:opacity-100 hover:border-[#16D9F7]/50'
+                          }`}
+                        >
+                          <img
+                            src={item.src}
+                            alt={item.title}
+                            loading="lazy"
+                            class="h-full w-full object-cover"
+                          />
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              <!-- Right: Index, Display Title, Dashed Rule, 3-Col Metadata, Subtle Chips & Glowing CTA -->
+              <div class="flex flex-col justify-center lg:col-span-6">
+                <p class="font-pixel text-xs font-bold tracking-wider text-[#16D9F7] tabular-nums">
+                  {itemIndexLabel} / {totalCountLabel}
+                </p>
+
+                <h3 class="mt-2 font-display text-2xl font-bold tracking-[-0.02em] text-[#F5F7FF] sm:text-3xl lg:text-4xl">
+                  {project.title}
+                </h3>
+
+                <p class="mt-2 font-mono text-xs tracking-wider text-[#9DAAC4] uppercase tabular-nums">
+                  {project.category} · {project.year}
+                </p>
+
+                <p class="mt-5 text-sm leading-relaxed text-[#9DAAC4] sm:text-base">
+                  {project.summary}
+                </p>
+
+                <!-- Dashed Hairline + 3-Column Metadata Row -->
+                <dl class="mt-6 grid grid-cols-1 gap-4 border-t border-dashed border-[#263653] pt-5 sm:grid-cols-3">
+                  <div>
+                    <dt class="font-mono text-[10px] tracking-widest text-[#9DAAC4]/75 uppercase">
+                      ORGANISASI
+                    </dt>
+                    <dd class="mt-1 text-xs font-semibold leading-snug text-[#F5F7FF]">
+                      {project.organization}
+                    </dd>
+                  </div>
+
+                  <div>
+                    <dt class="font-mono text-[10px] tracking-widest text-[#9DAAC4]/75 uppercase">
+                      PERAN
+                    </dt>
+                    <dd class="mt-1 text-xs font-semibold leading-snug text-[#F5F7FF]">
+                      {project.role}
+                    </dd>
+                  </div>
+
+                  <div>
+                    <dt class="font-mono text-[10px] tracking-widest text-[#9DAAC4]/75 uppercase">
+                      HASIL UTAMA
+                    </dt>
+                    <dd class="mt-1 text-xs font-semibold leading-snug text-[#16D9F7] line-clamp-3">
+                      {primaryOutcome}
+                    </dd>
+                  </div>
+                </dl>
+
+                <!-- Thin Outlined Tag Row matching 04-projects screenshot -->
+                {project.deliverables.length > 0 && (
+                  <div class="mt-4 flex flex-wrap gap-2">
+                    {project.deliverables.slice(0, 3).map((tag) => (
+                      <span
+                        title={tag}
+                        class="max-w-[260px] truncate rounded-full border border-[#263653] bg-[#07132B]/70 px-3 py-1 font-mono text-[11px] text-[#9DAAC4]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                )}
+
+                <div class="mt-7 flex flex-wrap items-center gap-4">
+                  <button
+                    type="button"
+                    data-open-project={project.id}
+                    class="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-gradient-to-r from-[#176BFF] to-[#16D9F7] px-6 py-2.5 font-mono text-xs font-semibold tracking-wider text-[#F5F7FF] shadow-[0_0_28px_-4px_rgba(22,217,247,0.68)] transition-all duration-150 hover:-translate-y-0.5 hover:brightness-110 whitespace-nowrap"
+                  >
+                    <span>LIHAT DETAIL</span>
+                    <ArrowUpRight class="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+
+                  {project.links[0] && (
+                    <a
+                      href={project.links[0].url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex min-h-[44px] items-center gap-1.5 font-mono text-xs font-medium text-[#16D9F7] transition-colors hover:text-[#F5F7FF] whitespace-nowrap"
+                    >
+                      <span>{project.links[0].label}</span>
+                      <ExternalLink class="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+
+    <!-- GitHub Repositories & Live Website Demos -->
+    {featuredRepos.length > 0 && (
+      <div class="mt-20 border-t border-dashed border-[#263653] pt-16">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p data-motion="subheading" class="font-mono text-xs font-medium tracking-wider text-[#16D9F7]">
+              — [ 04B ] REPOSITORI GITHUB &amp; DEMO LIVE
+            </p>
+            <h3 data-motion="heading" class="blueshift-silver-gradient mt-2 font-display text-2xl font-bold tracking-[-0.02em] sm:text-4xl">
+              APLIKASI WEB &amp; DEMO INTERAKTIF
+            </h3>
+          </div>
+          <p data-motion="text" class="max-w-md text-xs leading-relaxed text-[#9DAAC4] sm:text-sm">
+            Koleksi repositori GitHub dan demo website yang dapat langsung dicoba secara online.
+          </p>
+        </div>
+
+        <div data-motion="stagger" class="mt-10 grid gap-6 md:grid-cols-2">
+          {featuredRepos.map((repo) => {
+            const previewImg = repo.thumbnail?.trim()
+              ? repo.thumbnail.trim()
+              : repo.demoUrl
+                ? `https://api.microlink.io/?url=${encodeURIComponent(repo.demoUrl)}&screenshot=true&meta=false&embed=screenshot.url`
+                : '';
+            return (
+            <article class="blueshift-surface blueshift-card-interactive flex flex-col justify-between overflow-hidden rounded-2xl p-5 sm:p-6">
+              <div>
+                {previewImg && (
+                  <div class="relative mb-4 aspect-[16/9] overflow-hidden rounded-xl border border-[#263653] bg-[#030719]">
+                    <img
+                      src={previewImg}
+                      alt={repo.name}
+                      loading="lazy"
+                      onerror="this.onerror=null; this.src='/images/research/studio-workspace.jpg';"
+                      class="h-full w-full object-cover object-top transition-transform duration-300 hover:scale-[1.03]"
+                    />
+                    {repo.isPrivate && (
+                      <div class="pointer-events-none absolute inset-0 flex items-center justify-center bg-[#030719]/55 backdrop-blur-[2px]">
+                        <span class="inline-flex items-center gap-2 rounded-full border border-amber-400/45 bg-[#07132B]/90 px-3.5 py-1.5 font-mono text-[11px] font-semibold tracking-wide text-amber-300 shadow-[0_0_24px_-6px_rgba(251,191,36,0.45)]">
+                          <Lock class="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />
+                          <span>AKSES TERBATAS · PRIBADI</span>
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
+                  <span class="inline-flex items-center gap-1.5 rounded-full border border-[#16D9F7]/35 bg-[#16D9F7]/10 px-2.5 py-0.5 text-[#16D9F7]">
+                    <Code2 class="h-3 w-3" aria-hidden="true" />
+                    <span>{repo.repoName}</span>
+                  </span>
+                  <span class="text-[#9DAAC4] tabular-nums">{repo.year}</span>
+                </div>
+
+                <h4 class="mt-3 font-display text-xl font-bold text-[#F5F7FF]">
+                  {repo.name}
+                </h4>
+                <p class="mt-2 text-sm leading-relaxed text-[#9DAAC4]">
+                  {repo.description}
+                </p>
+
+                {repo.techStack.length > 0 && (
+                  <div class="mt-4 flex flex-wrap gap-1.5">
+                    {repo.techStack.map((tech) => (
+                      <span class="rounded-md border border-[#263653] bg-[#030719]/80 px-2.5 py-1 font-mono text-[11px] text-[#9DAAC4]">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <div class="mt-6 flex flex-wrap items-center gap-3 border-t border-[#263653]/80 pt-4">
+                {repo.demoUrl && (
+                  <a
+                    href={repo.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-gradient-to-r from-[#176BFF] to-[#16D9F7] px-5 py-2 font-mono text-xs font-semibold text-[#F5F7FF] shadow-[0_0_24px_-6px_rgba(22,217,247,0.6)] transition hover:-translate-y-0.5 hover:brightness-110"
+                  >
+                    <Globe class="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>BUKA DEMO LIVE</span>
+                    <ArrowUpRight class="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                )}
+                <a
+                  href={repo.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-[#263653] bg-[#030719]/80 px-4 py-2 font-mono text-xs font-medium text-[#F5F7FF] transition hover:border-[#16D9F7] hover:text-[#16D9F7]"
+                >
+                  {repo.isPrivate ? (
+                    <Lock class="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />
+                  ) : (
+                    <Code2 class="h-3.5 w-3.5 text-[#16D9F7]" aria-hidden="true" />
+                  )}
+                  <span>{repo.isPrivate ? 'REPO PRIBADI' : 'REPO GITHUB'}</span>
+                  <ExternalLink class="h-3 w-3" aria-hidden="true" />
+                </a>
+              </div>
+            </article>
+            );
+          })}
+        </div>
+      </div>
+    )}
+
+    <!-- Social Media Management & Content Creator: Frosted Glass Folder + 5 Fanned Looping Frames -->
+    {socialMedia && socialMedia.frames.length > 0 && (
+      <div class="mt-20 border-t border-dashed border-[#263653] pt-16">
+        <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <!-- Left Editorial Intro -->
+          <div class="lg:col-span-5">
+            <p data-motion="subheading" class="font-mono text-xs font-medium tracking-wider text-[#16D9F7]">
+              — {socialMedia.kicker}
+            </p>
+            <h3 data-motion="heading" class="blueshift-silver-gradient mt-3 font-display text-3xl font-bold leading-[1.02] tracking-[-0.03em] sm:text-4xl">
+              {socialMedia.headline}
+            </h3>
+            <p data-motion="text" class="mt-4 text-sm leading-relaxed text-[#9DAAC4]">
+              {socialMedia.description}
+            </p>
+            <a
+              href="/karya-sosial-media"
+              class="mt-5 inline-flex items-center gap-2 font-mono text-[11px] font-semibold tracking-wider text-[#16D9F7] transition hover:text-[#F5F7FF]"
+            >
+              <span>KLIK GAMBAR UNTUK MELIHAT SEMUA HASIL PROYEKNYA</span>
+              <ArrowUpRight class="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          </div>
+
+          <!-- Right Frosted Glass Folder with 8 Fanned Looping Cards -->
+          <div class="lg:col-span-7">
+            <a
+              href="/karya-sosial-media"
+              aria-label="Buka semua hasil karya Sosial Media & Content Creator"
+              class="group relative mx-auto block max-w-2xl pt-28 pb-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16D9F7] rounded-3xl"
+            >
+              <!-- Ambient Glow Behind Folder -->
+              <div
+                aria-hidden="true"
+                class="pointer-events-none absolute inset-x-10 top-6 h-56 rounded-full bg-[#176BFF]/25 blur-3xl transition-opacity duration-300 group-hover:opacity-90"
+              />
+
+              <!-- 8 Fanned-Out Looping Cards Peeking Above Folder Lip (Always behind z-30 folder front) -->
+              <div class="relative mx-auto flex h-52 items-end justify-center sm:h-60">
+                {socialMedia.frames.slice(0, 8).map((frame, fIdx, arr) => {
+                  const total = arr.length;
+                  const mid = (total - 1) / 2;
+                  const offset = fIdx - mid;
+                  const rot = Math.round(offset * 6.5);
+                  const tx = Math.round(offset * 52);
+                  const ty = Math.round(Math.abs(offset) * 5);
+                  return (
+                    <div
+                      data-folder-fan-card={fIdx}
+                      data-fan-rot={rot}
+                      data-fan-tx={tx}
+                      data-fan-ty={ty}
+                      style={`transform: translateX(${tx}px) translateY(${ty}px) rotate(${rot}deg); z-index: ${10 + fIdx};`}
+                      class="absolute bottom-3 flex h-40 w-28 flex-col overflow-hidden rounded-2xl border border-[#16D9F7]/45 bg-[#07132B] p-2 shadow-[0_18px_36px_-14px_rgba(3,7,25,0.95)] transition-all duration-700 ease-out sm:h-56 sm:w-40 sm:p-2.5"
+                    >
+                      <!-- Editorial Bold Headline Header -->
+                      <div class="mb-2 shrink-0 px-0.5">
+                        <span class="block font-mono text-[8px] font-semibold tracking-widest text-[#16D9F7]/80 sm:text-[9px]">
+                          {frame.number}
+                        </span>
+                        <h4 class="mt-0.5 line-clamp-2 font-display text-[11px] font-extrabold uppercase leading-[1.08] tracking-tight text-[#F5F7FF] sm:text-[13px]">
+                          {frame.tag.split('·')[0].trim()}
+                        </h4>
+                      </div>
+                      <!-- Visual Preview Frame -->
+                      <div class="relative min-h-0 flex-1 overflow-hidden rounded-xl border border-[#16D9F7]/20 bg-[#030719]">
+                        <img
+                          src={normalizeMediaUrl(frame.image)}
+                          alt={frame.title}
+                          referrerpolicy="no-referrer"
+                          loading="lazy"
+                          class="h-full w-full object-cover"
+                        />
+                        <div
+                          aria-hidden="true"
+                          class="absolute inset-0 bg-gradient-to-t from-[#030719]/50 via-transparent to-transparent"
+                        />
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <!-- Translucent Frosted Glass Folder Front Lip (z-30 always above fanned cards) -->
+              <div class="relative z-30 -mt-12">
+                <!-- Folder Tab -->
+                <div class="inline-flex h-8 items-center gap-2 rounded-t-2xl border border-b-0 border-[#16D9F7]/45 bg-[#081736]/92 px-4 backdrop-blur-xl sm:px-5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-[#16D9F7] shadow-[0_0_8px_#16D9F7]" aria-hidden="true"></span>
+                  <span class="font-display text-[11px] font-bold uppercase tracking-[0.14em] text-[#E6F9FF]">
+                    {(socialMedia.collageItems?.length || socialMedia.frames.length)} Karya Pilihan
+                  </span>
+                </div>
+                <!-- Folder Body -->
+                <div class="flex flex-wrap items-center justify-between gap-4 rounded-b-3xl rounded-tr-3xl border border-[#16D9F7]/45 bg-gradient-to-br from-[#0B1D42]/92 via-[#07132B]/95 to-[#030719]/98 p-5 shadow-[0_24px_56px_-18px_rgba(23,107,255,0.5)] backdrop-blur-xl transition-colors duration-300 group-hover:border-[#16D9F7] sm:px-7 sm:py-6">
+                  <ul class="space-y-1.5 font-mono text-xs text-[#F5F7FF]/90">
+                    <li class="flex items-center gap-2">
+                      <span class="text-[#16D9F7]">▸</span>
+                      <span>Social Media Design</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                      <span class="text-[#16D9F7]">▸</span>
+                      <span>Reels &amp; TikTok Content</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                      <span class="text-[#16D9F7]">▸</span>
+                      <span>Brand Campaign &amp; AI Visual</span>
+                    </li>
+                  </ul>
+
+                  <div class="text-right">
+                    <span class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#176BFF] to-[#16D9F7] px-5 py-2.5 font-mono text-xs font-semibold text-[#F5F7FF] shadow-[0_0_24px_-4px_rgba(22,217,247,0.65)] transition-transform duration-300 group-hover:translate-x-1">
+                      <span>LIHAT KOLASE KARYA</span>
+                      <ArrowUpRight class="h-3.5 w-3.5" aria-hidden="true" />
+                    </span>
+                    <p class="mt-2 font-mono text-[10px] text-[#9DAAC4]">
+                      {(socialMedia.collageItems?.length || socialMedia.frames.length)} karya visual tersedia
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    )}
+
+    <!-- Interactive Video Reel Showcase (04C) -->
+    {videoCategories.length > 0 && (
+      <div class="mt-14 overflow-hidden rounded-3xl border border-[#16D9F7]/30 bg-[#060E26]/95 shadow-[0_24px_64px_-24px_rgba(23,107,255,0.4)]">
+        <div class="flex flex-col justify-between gap-4 border-b border-[#263653] bg-[#030719]/85 px-5 py-4 sm:flex-row sm:items-center sm:px-6">
+          <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Kategori video showcase">
+            {videoCategories.map((cat, idx) => (
+              <button
+                type="button"
+                role="tab"
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                data-video-tab={cat.id}
+                data-video-subtitle={cat.subtitle}
+                class={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 font-mono text-[11px] font-semibold tracking-wider transition-all cursor-pointer ${
+                  idx === 0
+                    ? 'border-[#16D9F7]/70 bg-[#176BFF] text-[#F5F7FF] shadow-[0_0_18px_-4px_rgba(22,217,247,0.65)]'
+                    : 'border-[#263653] bg-[#07132B]/80 text-[#9DAAC4] hover:border-[#16D9F7]/50 hover:text-[#F5F7FF]'
+                }`}
+              >
+                <span class="text-[#16D9F7]">{cat.index}</span>
+                <span>{cat.title}</span>
+              </button>
+            ))}
+          </div>
+
+          <div class="flex items-center justify-between gap-3 sm:justify-end">
+            <p id="video-reel-subtitle" class="truncate font-mono text-[11px] text-[#9DAAC4]">
+              {videoCategories[0]?.subtitle}
+            </p>
+            <button
+              type="button"
+              id="video-reel-toggle"
+              aria-label="Jeda atau putar video"
+              class="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-[#263653] bg-[#07132B] px-3.5 font-mono text-[11px] font-medium text-[#F5F7FF] transition-colors hover:border-[#16D9F7] hover:text-[#16D9F7] cursor-pointer"
+            >
+              <Pause id="video-icon-pause" class="h-3.5 w-3.5" aria-hidden="true" />
+              <Play id="video-icon-play" class="hidden h-3.5 w-3.5" aria-hidden="true" />
+              <span id="video-toggle-label">JEDA</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="relative aspect-video sm:aspect-[21/9] w-full overflow-hidden bg-[#030719]">
+          {videoCategories.map((cat, idx) => (
+            <video
+              data-video-panel={cat.id}
+              class={`absolute inset-0 block h-full w-full object-cover ${idx === 0 ? '' : 'hidden'}`}
+              autoplay={idx === 0}
+              muted
+              loop
+              playsinline
+              preload={idx === 0 ? 'metadata' : 'none'}
+              poster={cat.poster}
+            >
+              <source src={cat.videoSrc} type="video/mp4" />
+            </video>
+          ))}
+        </div>
+      </div>
+    )}
+
+    <!-- Contrasting NEXT CONTRIBUTION Panel between Projects & Kepakaran -->
+    <div data-motion="media" class="mt-20 overflow-hidden rounded-3xl border border-[#16D9F7]/35 bg-gradient-to-r from-[#07132B] via-[#05091D] to-[#07132B] p-6 shadow-[0_24px_64px_-24px_rgba(23,107,255,0.5)] sm:p-10">
+      <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+        <div>
+          <p class="font-mono text-xs tracking-widest text-[#16D9F7] uppercase">
+            NEXT CONTRIBUTION · LANJUTAN
+          </p>
+          <h3 class="blueshift-silver-gradient mt-2 font-display text-2xl font-bold tracking-tight sm:text-4xl">
+            KONTRIBUSI &amp; KEPAKARAN BERIKUTNYA
+          </h3>
+          <p class="mt-2 max-w-2xl text-sm text-[#9DAAC4]">
+            Jelajahi lima disiplin keahlian inti, alur kerja terstruktur, metrik faktual, serta penghargaan resmi di bagian Studio Kepakaran.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <a
+            href="#kepakaran"
+            class="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#176BFF] px-6 py-2.5 font-mono text-xs font-semibold tracking-wider text-[#F5F7FF] shadow-[0_0_26px_-4px_rgba(23,107,255,0.85)] transition-all hover:-translate-y-0.5 hover:bg-[#2a7bff]"
+          >
+            <span>KEPAKARAN (05)</span>
+            <ArrowRight class="h-4 w-4" aria-hidden="true" />
+          </a>
+          <a
+            href="#kontak"
+            class="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[#263653] bg-[#030719]/85 px-5 py-2.5 font-mono text-xs font-semibold tracking-wider text-[#F5F7FF] transition-colors hover:border-[#16D9F7]"
+          >
+            <span>HUBUNGI</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project Detail Modals -->
+  {
+    featuredProjects.map((project) => (
+      <div
+        id={`project-modal-${project.id}`}
+        data-project-modal
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={`modal-title-${project.id}`}
+        class="hidden fixed inset-0 z-50 flex items-center justify-center bg-[#030719]/85 p-4 backdrop-blur-md"
+      >
+        <div
+          data-modal-dialog
+          class="blueshift-surface max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl p-6 sm:p-8"
+        >
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs text-[#9DAAC4]">
+                <span class="font-medium text-[#16D9F7]">
+                  {project.category}
+                </span>
+                <span aria-hidden="true">·</span>
+                <span class="tabular-nums">{project.year}</span>
+              </div>
+              <h3
+                id={`modal-title-${project.id}`}
+                class="mt-2 font-display text-2xl font-bold text-[#F5F7FF]"
+              >
+                {project.title}
+              </h3>
+              <p class="mt-1 text-sm text-[#16D9F7]/90">
+                {project.role} · {project.organization}
+              </p>
+            </div>
+
+            <button
+              type="button"
+              data-close-project={project.id}
+              aria-label="Tutup rincian karya"
+              class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#263653] text-[#9DAAC4] transition-colors hover:border-[#16D9F7] hover:text-[#F5F7FF]"
+            >
+              <X class="h-5 w-5" aria-hidden="true" />
+            </button>
+          </div>
+
+          <p class="mt-5 text-sm leading-relaxed text-[#F5F7FF]/90 sm:text-base">
+            {project.summary}
+          </p>
+
+          {getProjectGallery(project).length > 0 && (
+            <div class="mt-6 border-t border-[#263653] pt-5">
+              <h4 class="font-display text-sm font-semibold text-[#F5F7FF]">
+                Galeri Visual Karya
+              </h4>
+              <div class="mt-3 grid gap-3 sm:grid-cols-2">
+                {getProjectGallery(project).map((g) => (
+                  <figure class="overflow-hidden rounded-xl border border-[#263653] bg-[#030719]">
+                    <img
+                      src={g.src}
+                      alt={g.title}
+                      class="aspect-video w-full object-cover"
+                    />
+                    <figcaption class="p-3">
+                      <p class="text-xs font-semibold text-[#F5F7FF]">{g.title}</p>
+                      {g.caption && (
+                        <p class="mt-0.5 text-[11px] leading-relaxed text-[#9DAAC4]">{g.caption}</p>
+                      )}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div class="mt-6 border-t border-[#263653] pt-5">
+            <h4 class="font-display text-sm font-semibold text-[#F5F7FF]">
+              Ruang Lingkup &amp; Luaran Kerja
+            </h4>
+            <ul class="mt-3 space-y-2 text-sm text-[#9DAAC4]">
+              {project.deliverables.map((d) => (
+                <li class="flex items-start gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    class="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#16D9F7]"
+                  />
+                  <span>{d}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {project.outcomes.length > 0 && (
+            <div class="mt-6 border-t border-[#263653] pt-5">
+              <h4 class="font-display text-sm font-semibold text-[#F5F7FF]">
+                Dampak &amp; Hasil
+              </h4>
+              <ul class="mt-3 space-y-2 text-sm text-[#9DAAC4]">
+                {project.outcomes.map((o) => (
+                  <li class="flex items-start gap-2.5">
+                    <span
+                      aria-hidden="true"
+                      class="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#16D9F7]"
+                    />
+                    <span>{o}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {project.links.length > 0 && (
+            <div class="mt-6 flex flex-wrap gap-3 border-t border-[#263653] pt-5">
+              {project.links.map((link) => (
+                <a
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#176BFF] px-5 py-2 font-mono text-xs font-semibold text-[#F5F7FF] transition-colors hover:bg-[#2a7bff]"
+                >
+                  <span>{link.label}</span>
+                  <ExternalLink class="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    ))
+  }
+
+  <div aria-hidden="true" class="blueshift-divider mt-20 sm:mt-24" />
+</section>
+
+<script>
+  const projectCatBtns = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('[data-project-cat]')
+  );
+  const projectCards = Array.from(
+    document.querySelectorAll<HTMLElement>('[data-project-card]')
+  );
+
+  const projectsStackEl = document.getElementById('projects-stack');
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let filterTransitionTimer: number | undefined;
+  let activeCat = 'semua';
+
+  projectCatBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.projectCat ?? 'semua';
+      if (cat === activeCat) return;
+      activeCat = cat;
+      projectCatBtns.forEach((b) => {
+        const active = (b.dataset.projectCat ?? '') === cat;
+        b.classList.toggle('bg-[#176BFF]', active);
+        b.classList.toggle('border-[#176BFF]', active);
+        b.classList.toggle('text-[#F5F7FF]', active);
+        b.classList.toggle('shadow-[0_0_16px_-4px_rgba(23,107,255,0.7)]', active);
+        b.classList.toggle('bg-[#07132B]/75', !active);
+        b.classList.toggle('border-[#263653]/80', !active);
+        b.classList.toggle('text-[#9DAAC4]', !active);
+      });
+
+      if (filterTransitionTimer) {
+        window.clearTimeout(filterTransitionTimer);
+      }
+
+      if (prefersReducedMotion || !projectsStackEl) {
+        projectCards.forEach((card) => {
+          const match = cat === 'semua' || card.dataset.projectCategory === cat;
+          card.classList.toggle('hidden', !match);
+        });
+        window.dispatchEvent(new CustomEvent('projects:filtered'));
+        return;
+      }
+
+      projectsStackEl.style.transition =
+        'opacity 280ms cubic-bezier(0.4, 0, 0.2, 1), transform 280ms cubic-bezier(0.4, 0, 0.2, 1)';
+      projectsStackEl.style.opacity = '0';
+      projectsStackEl.style.transform = 'translateY(10px)';
+
+      filterTransitionTimer = window.setTimeout(() => {
+        projectCards.forEach((card) => {
+          const match = cat === 'semua' || card.dataset.projectCategory === cat;
+          card.classList.toggle('hidden', !match);
+        });
+        window.dispatchEvent(new CustomEvent('projects:filtered'));
+
+        projectsStackEl.style.transition =
+          'opacity 460ms cubic-bezier(0.22, 1, 0.36, 1), transform 460ms cubic-bezier(0.22, 1, 0.36, 1)';
+        window.requestAnimationFrame(() => {
+          projectsStackEl.style.opacity = '1';
+          projectsStackEl.style.transform = 'translateY(0)';
+        });
+      }, 260);
+    });
+  });
+
+  const closeAllModals = () => {
+    document.querySelectorAll('[data-project-modal]').forEach((m) => {
+      m.classList.add('hidden');
+    });
+  };
+
+  document
+    .querySelectorAll<HTMLButtonElement>('[data-open-project]')
+    .forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.openProject;
+        closeAllModals();
+        document
+          .getElementById(`project-modal-${id}`)
+          ?.classList.remove('hidden');
+      });
+    });
+
+  document
+    .querySelectorAll<HTMLButtonElement>('[data-close-project]')
+    .forEach((btn) => {
+      btn.addEventListener('click', closeAllModals);
+    });
+
+  document.querySelectorAll('[data-project-modal]').forEach((modal) => {
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        closeAllModals();
+      }
+    });
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeAllModals();
+    }
+  });
+
+  // Interactive Video Reel Showcase tabs & play/pause toggle
+  const videoTabBtns = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('[data-video-tab]')
+  );
+  const videoPanels = Array.from(
+    document.querySelectorAll<HTMLVideoElement>('[data-video-panel]')
+  );
+  const videoSubtitleEl = document.getElementById('video-reel-subtitle');
+  const videoToggleBtn = document.getElementById('video-reel-toggle');
+  const videoIconPause = document.getElementById('video-icon-pause');
+  const videoIconPlay = document.getElementById('video-icon-play');
+  const videoToggleLabel = document.getElementById('video-toggle-label');
+  let activeVideoId = videoTabBtns[0]?.dataset.videoTab ?? '';
+  let userPausedVideo = prefersReducedMotion;
+
+  const syncVideoToggleUI = (isPaused: boolean) => {
+    videoIconPause?.classList.toggle('hidden', isPaused);
+    videoIconPlay?.classList.toggle('hidden', !isPaused);
+    if (videoToggleLabel) {
+      videoToggleLabel.textContent = isPaused ? 'PUTAR' : 'JEDA';
+    }
+  };
+
+  if (prefersReducedMotion && videoPanels[0]) {
+    videoPanels[0].pause();
+    syncVideoToggleUI(true);
+  }
+
+  videoTabBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.dataset.videoTab ?? '';
+      if (!targetId || targetId === activeVideoId) return;
+      activeVideoId = targetId;
+
+      if (videoSubtitleEl && btn.dataset.videoSubtitle) {
+        videoSubtitleEl.textContent = btn.dataset.videoSubtitle;
+      }
+
+      videoTabBtns.forEach((b) => {
+        const isMatch = b.dataset.videoTab === targetId;
+        b.setAttribute('aria-selected', String(isMatch));
+        b.classList.toggle('border-[#16D9F7]/70', isMatch);
+        b.classList.toggle('bg-[#176BFF]', isMatch);
+        b.classList.toggle('text-[#F5F7FF]', isMatch);
+        b.classList.toggle('shadow-[0_0_18px_-4px_rgba(22,217,247,0.65)]', isMatch);
+        b.classList.toggle('border-[#263653]', !isMatch);
+        b.classList.toggle('bg-[#07132B]/80', !isMatch);
+        b.classList.toggle('text-[#9DAAC4]', !isMatch);
+      });
+
+      videoPanels.forEach((vid) => {
+        const isMatch = vid.dataset.videoPanel === targetId;
+        vid.classList.toggle('hidden', !isMatch);
+        if (isMatch) {
+          if (!userPausedVideo) {
+            vid.play().catch(() => {});
+          }
+        } else {
+          vid.pause();
+        }
+      });
+    });
+  });
+
+  videoToggleBtn?.addEventListener('click', () => {
+    const currentVid = videoPanels.find((v) => v.dataset.videoPanel === activeVideoId);
+    if (!currentVid) return;
+    if (currentVid.paused) {
+      userPausedVideo = false;
+      currentVid.play().catch(() => {});
+      syncVideoToggleUI(false);
+    } else {
+      userPausedVideo = true;
+      currentVid.pause();
+      syncVideoToggleUI(true);
+    }
+  });
+
+  // Slow continuous looping highlight on the fanned folder cards (always behind z-30 folder front)
+  const fanCards = Array.from(document.querySelectorAll<HTMLElement>('[data-folder-fan-card]'));
+  if (fanCards.length > 0 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let activeFanIdx = 0;
+
+    const pulseFanCard = () => {
+      const isMobile = window.innerWidth < 640;
+      fanCards.forEach((card, idx) => {
+        const isActive = idx === activeFanIdx;
+        const rot = Number(card.dataset.fanRot || 0);
+        const rawTx = Number(card.dataset.fanTx || 0);
+        const tx = isMobile ? Math.round(rawTx * 0.34) : rawTx;
+        const baseTy = Number(card.dataset.fanTy || 0);
+        const ty = baseTy - (isActive ? 20 : 0);
+        const scale = isActive ? 1.07 : 1;
+        card.style.transform = `translateX(${tx}px) translateY(${ty}px) rotate(${rot}deg) scale(${scale})`;
+        card.style.zIndex = isActive ? '24' : String(10 + idx);
+        card.classList.toggle('border-[#16D9F7]', isActive);
+        card.classList.toggle('border-[#16D9F7]/45', !isActive);
+      });
+      activeFanIdx = (activeFanIdx + 1) % fanCards.length;
+    };
+
+    pulseFanCard();
+    window.setInterval(pulseFanCard, 2000);
+    window.addEventListener('resize', pulseFanCard, { passive: true });
+  }
+
+  // Multi-image project gallery carousel
+  document.querySelectorAll<HTMLElement>('[data-gallery-root]').forEach((root) => {
+    const slides = Array.from(root.querySelectorAll<HTMLImageElement>('[data-gallery-slide]'));
+    const thumbs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-gallery-thumb]'));
+    const titleEl = root.querySelector<HTMLElement>('[data-gallery-title]');
+    const captionEl = root.querySelector<HTMLElement>('[data-gallery-caption]');
+    const counterEl = root.querySelector<HTMLElement>('[data-gallery-counter]');
+    const prevBtn = root.querySelector<HTMLButtonElement>('[data-gallery-prev]');
+    const nextBtn = root.querySelector<HTMLButtonElement>('[data-gallery-next]');
+
+    if (slides.length <= 1) return;
+
+    let current = 0;
+    const pad = (n: number) => (n < 10 ? `0${n}` : String(n));
+
+    const goTo = (nextIndex: number) => {
+      current = (nextIndex + slides.length) % slides.length;
+      slides.forEach((img, idx) => {
+        img.classList.toggle('hidden', idx !== current);
+        img.classList.toggle('block', idx === current);
+      });
+      thumbs.forEach((thumb, idx) => {
+        const active = idx === current;
+        thumb.classList.toggle('border-[#16D9F7]', active);
+        thumb.classList.toggle('ring-2', active);
+        thumb.classList.toggle('ring-[#16D9F7]/30', active);
+        thumb.classList.toggle('border-[#263653]', !active);
+        thumb.classList.toggle('opacity-65', !active);
+      });
+      const activeSlide = slides[current];
+      if (titleEl && activeSlide) {
+        titleEl.textContent = activeSlide.dataset.slideTitle || '';
+      }
+      if (captionEl && activeSlide) {
+        captionEl.textContent = activeSlide.dataset.slideCaption || '';
+      }
+      if (counterEl) {
+        counterEl.textContent = `${pad(current + 1)} / ${pad(slides.length)}`;
+      }
+    };
+
+    prevBtn?.addEventListener('click', () => {
+      goTo(current - 1);
+      restartAutoSlide();
+    });
+    nextBtn?.addEventListener('click', () => {
+      goTo(current + 1);
+      restartAutoSlide();
+    });
+    thumbs.forEach((thumb, idx) => {
+      thumb.addEventListener('click', () => {
+        goTo(idx);
+        restartAutoSlide();
+      });
+    });
+
+    let autoSlideTimer: number | undefined;
+    let isPaused = false;
+
+    const startAutoSlide = () => {
+      if (prefersReducedMotion || isPaused) return;
+      window.clearInterval(autoSlideTimer);
+      autoSlideTimer = window.setInterval(() => {
+        goTo(current + 1);
+      }, 4500);
+    };
+
+    const stopAutoSlide = () => {
+      window.clearInterval(autoSlideTimer);
+    };
+
+    const restartAutoSlide = () => {
+      stopAutoSlide();
+      startAutoSlide();
+    };
+
+    root.addEventListener('mouseenter', () => {
+      isPaused = true;
+      stopAutoSlide();
+    });
+    root.addEventListener('mouseleave', () => {
+      isPaused = false;
+      startAutoSlide();
+    });
+    root.addEventListener('focusin', () => {
+      isPaused = true;
+      stopAutoSlide();
+    });
+    root.addEventListener('focusout', () => {
+      isPaused = false;
+      startAutoSlide();
+    });
+
+    startAutoSlide();
+  });
+
+  // Sticky stacking overlay depth transition on scroll
+  const stackCards = Array.from(
+    document.querySelectorAll<HTMLElement>('.project-stack-card')
+  );
+
+  const updateStackDepth = () => {
+    if (prefersReducedMotion || window.innerWidth < 1024) {
+      stackCards.forEach((card) => {
+        card.style.transform = '';
+        card.style.opacity = '';
+        card.style.filter = '';
+      });
+      return;
+    }
+
+    const visibleCards = stackCards.filter((c) => !c.classList.contains('hidden'));
+    visibleCards.forEach((card, i) => {
+      const nextCard = visibleCards[i + 1];
+      if (!nextCard) {
+        card.style.transform = 'scale(1)';
+        card.style.opacity = '1';
+        card.style.filter = 'none';
+        return;
+      }
+
+      const cardRect = card.getBoundingClientRect();
+      const nextRect = nextCard.getBoundingClientRect();
+      const overlapStart = cardRect.bottom;
+      const overlapDistance = cardRect.height || 500;
+      const rawProgress = (overlapStart - nextRect.top) / overlapDistance;
+      const progress = Math.max(0, Math.min(1, rawProgress));
+
+      const scale = 1 - progress * 0.045;
+      const opacity = 1 - progress * 0.32;
+      const blur = progress * 1.5;
+
+      card.style.transform = `scale(${scale.toFixed(4)})`;
+      card.style.opacity = `${opacity.toFixed(3)}`;
+      card.style.filter = blur > 0.1 ? `blur(${blur.toFixed(2)}px)` : 'none';
+    });
+  };
+
+  let stackTicking = false;
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!stackTicking) {
+        window.requestAnimationFrame(() => {
+          updateStackDepth();
+          stackTicking = false;
+        });
+        stackTicking = true;
+      }
+    },
+    { passive: true }
+  );
+  window.addEventListener('resize', updateStackDepth, { passive: true });
+  window.addEventListener('projects:filtered', () => window.requestAnimationFrame(updateStackDepth));
+  updateStackDepth();
+</script>

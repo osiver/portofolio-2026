@@ -1,0 +1,240 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  fullName: string;
+  shortTitle: string;
+  email: string;
+  city: string;
+  province: string;
+  linkedin?: string;
+  dribbble?: string;
+}
+
+const {
+  title,
+  description,
+  fullName,
+  shortTitle,
+  email,
+  city,
+  province,
+  linkedin,
+  dribbble,
+} = Astro.props;
+
+const sameAs = [linkedin, dribbble].filter(Boolean);
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: fullName,
+  jobTitle: shortTitle,
+  email: `mailto:${email}`,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: city,
+    addressRegion: province,
+    addressCountry: 'ID',
+  },
+  sameAs,
+};
+---
+
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+    <slot name="head" />
+  </head>
+  <body class="bg-[#05091D] text-[#F5F7FF] antialiased selection:bg-[#176BFF]/40 selection:text-[#F5F7FF]">
+    <!-- Frame-to-Frame Overlay Curtain -->
+    <div
+      id="blueshift-frame-curtain"
+      aria-hidden="true"
+      class="pointer-events-none fixed inset-0 z-[70] flex items-center justify-center bg-gradient-to-b from-[#030719] via-[#07132B] to-[#05091D] backdrop-blur-xl"
+    >
+      <div class="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#16D9F7] to-transparent shadow-[0_0_24px_#16D9F7]"></div>
+      <div class="flex flex-col items-center gap-2 text-center px-6">
+        <span class="font-mono text-[11px] tracking-[0.28em] text-[#16D9F7] uppercase">
+          BLUE//SHIFT TRANSITION
+        </span>
+        <p id="curtain-frame-label" class="font-display text-2xl font-bold tracking-tight text-[#F5F7FF] sm:text-3xl">
+          MENUJU BAGIAN
+        </p>
+      </div>
+    </div>
+
+    <slot />
+
+    <script>
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const revealEls = Array.from(
+        document.querySelectorAll<HTMLElement>('[data-reveal]')
+      );
+      const motionEls = Array.from(
+        document.querySelectorAll<HTMLElement>('[data-motion]')
+      );
+
+      if (!prefersReducedMotion) {
+        document.documentElement.classList.add('js-motion-ready');
+      }
+
+      if (
+        revealEls.length > 0 &&
+        'IntersectionObserver' in window &&
+        !prefersReducedMotion
+      ) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: '0px 0px 120px 0px', threshold: 0.01 }
+        );
+        revealEls.forEach((el) => io.observe(el));
+
+        // Scroll fallback for very tall sections on mobile viewports
+        const checkVisibleFallback = () => {
+          const vh = window.innerHeight || 800;
+          revealEls.forEach((el) => {
+            if (!el.classList.contains('is-visible') && el.getBoundingClientRect().top < vh + 100) {
+              el.classList.add('is-visible');
+              io.unobserve(el);
+            }
+          });
+        };
+        window.addEventListener('scroll', checkVisibleFallback, { passive: true });
+        checkVisibleFallback();
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // Trigger scoped cinematic hero & header entrance once per visit
+      const triggerHeroEntrance = () => {
+        if (prefersReducedMotion) {
+          document.documentElement.classList.add('is-cine-ready');
+          return;
+        }
+        window.requestAnimationFrame(() => {
+          window.requestAnimationFrame(() => {
+            document.documentElement.classList.add('is-cine-ready');
+          });
+        });
+      };
+      triggerHeroEntrance();
+      document.addEventListener('astro:page-load', triggerHeroEntrance);
+
+      // Reusable scroll-triggered & hero entrance motion observer
+      const heroMotionEls = motionEls.filter((el) => el.hasAttribute('data-motion-hero'));
+      const scrollMotionEls = motionEls.filter((el) => !el.hasAttribute('data-motion-hero'));
+
+      if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        motionEls.forEach((el) => el.classList.add('is-inview'));
+      } else {
+        if (heroMotionEls.length > 0) {
+          window.requestAnimationFrame(() => {
+            window.requestAnimationFrame(() => {
+              heroMotionEls.forEach((el) => el.classList.add('is-inview'));
+            });
+          });
+        }
+
+        if (scrollMotionEls.length > 0) {
+          const motionIo = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-inview');
+                  motionIo.unobserve(entry.target);
+                }
+              });
+            },
+            { rootMargin: '0px 0px 60px 0px', threshold: 0.01 }
+          );
+          scrollMotionEls.forEach((el) => motionIo.observe(el));
+        }
+      }
+
+      // Overlay curtain transition when navigating between frames (#beranda, #tentang, #arsip, #proyek, #kepakaran, #kontak)
+      const curtain = document.getElementById('blueshift-frame-curtain');
+      const curtainLabel = document.getElementById('curtain-frame-label');
+      const frameNames: Record<string, string> = {
+        '#beranda': '01 // BERANDA',
+        '#tentang': '02 // TENTANG SAYA',
+        '#arsip': '03 // ARSIP KARYA',
+        '#proyek': '04 // PROYEK TERPILIH',
+        '#kepakaran': '05 // KEPAKARAN & PENGHARGAAN',
+        '#kontak': '06 // KONTAK',
+      };
+
+      let curtainTimers: number[] = [];
+      const clearCurtainTimers = () => {
+        curtainTimers.forEach((t) => window.clearTimeout(t));
+        curtainTimers = [];
+      };
+
+      document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          const hash = link.getAttribute('href') || '';
+          if (!hash || hash === '#') return;
+          const targetEl = document.querySelector<HTMLElement>(hash);
+          if (!targetEl || !curtain || prefersReducedMotion) return;
+
+          e.preventDefault();
+          clearCurtainTimers();
+
+          if (curtainLabel) {
+            curtainLabel.textContent = frameNames[hash] || hash.replace('#', '').toUpperCase();
+          }
+
+          curtain.style.transition = '';
+          curtain.classList.remove('is-leaving');
+          curtain.classList.add('is-entering');
+
+          const t1 = window.setTimeout(() => {
+            targetEl.scrollIntoView({ behavior: 'instant' as ScrollBehavior, block: 'start' });
+            history.replaceState(null, '', hash);
+            // Ensure target section is immediately visible
+            targetEl.classList.add('is-visible');
+
+            const t2 = window.setTimeout(() => {
+              curtain.classList.remove('is-entering');
+              curtain.classList.add('is-leaving');
+
+              const t3 = window.setTimeout(() => {
+                curtain.style.transition = 'none';
+                curtain.classList.remove('is-leaving');
+                void curtain.offsetHeight;
+                curtain.style.transition = '';
+              }, 290);
+              curtainTimers.push(t3);
+            }, 60);
+            curtainTimers.push(t2);
+          }, 220);
+          curtainTimers.push(t1);
+        });
+      });
+    </script>
+  </body>
+</html>

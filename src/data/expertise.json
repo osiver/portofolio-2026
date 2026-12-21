@@ -1,0 +1,123 @@
+{
+  "banner": {
+    "kicker": "05 · EKOSISTEM STUDIO & KEPAKARAN",
+    "headline": "Desain, UI/UX, E-Commerce & Operasi Teknis",
+    "location": "Banyuwangi · Jawa Timur, Indonesia"
+  },
+  "expertiseRows": [
+    {
+      "code": "01",
+      "title": "UI/UX & Product Design",
+      "subtitle": "Arsitektur Informasi & Sistem Web/Mobile",
+      "description": "Perancangan wireframe Figma, alur pengguna (CJM), antarmuka Web CRM My Internusa, platform hosting Cloudpedia, hingga aplikasi mobile self-service.",
+      "scope": "Figma · CRM · Cloud",
+      "targetSection": "#proyek"
+    },
+    {
+      "code": "02",
+      "title": "Branding & Packaging",
+      "subtitle": "Identitas Visual & Kemasan Manufaktur",
+      "description": "Pembaruan identitas visual merek Onilink, mobile branding armada operasional, slogan kampanye, dan desain kemasan siap produksi bersama manufaktur Tiongkok.",
+      "scope": "AI · Corel · Packaging",
+      "targetSection": "#proyek"
+    },
+    {
+      "code": "03",
+      "title": "Pre-Press & Desain Cetak",
+      "subtitle": "Komunikasi Visual & Offset/Digital Printing",
+      "description": "Pengembangan katalog perangkat ISP, brosur, banner, serta prosedur pra-cetak (imposition layout, konversi CMYK, bleed, margin, dan crop marks).",
+      "scope": "CMYK · Pre-Press · Print",
+      "targetSection": "#arsip"
+    },
+    {
+      "code": "04",
+      "title": "E-Commerce & Video Kreatif",
+      "subtitle": "Marketplace, Affiliate & AI Content",
+      "description": "Optimasi SEO Shopee/Tokopedia, inisiasi program affiliate, host live streaming OBS multi-kamera, serial video pendek CapCut, serta eksplorasi Dreamina AI.",
+      "scope": "SEO · OBS · CapCut",
+      "targetSection": "#proyek"
+    },
+    {
+      "code": "05",
+      "title": "NOC & Standardisasi SOP",
+      "subtitle": "Infrastruktur Jaringan & Layanan Pelanggan",
+      "description": "Monitoring jaringan retail 24/7 (Smart OLT & MikroTik Winbox), diagnostik fiber optik/ONU, restrukturisasi SOP CS, dan koordinasi teknis JARTAPLOK 2024.",
+      "scope": "24/7 · OLT · SOP",
+      "targetSection": "#tentang"
+    }
+  ],
+  "processStages": [
+    {
+      "step": "01",
+      "code": "IDENTIFIKASI",
+      "title": "Identifikasi",
+      "description": "Mengkaji creative brief klien, riset UX (CJM), serta memetakan kendala teknis jaringan maupun kebutuhan konversi produk."
+    },
+    {
+      "step": "02",
+      "code": "PERUMUSAN",
+      "title": "Perumusan",
+      "description": "Menyusun arsitektur informasi, wireframe Figma, arah visual branding, serta prosedur kerja dan SOP operasional."
+    },
+    {
+      "step": "03",
+      "code": "PELAKSANAAN",
+      "title": "Pelaksanaan",
+      "description": "Eksekusi prototipe antarmuka, file pra-cetak CMYK/packaging, produksi video pendek & live OBS, hingga provisioning jaringan."
+    },
+    {
+      "step": "04",
+      "code": "DISEMINASI",
+      "title": "Diseminasi",
+      "description": "Usability testing, verifikasi presisi cetak manufaktur, aktivasi layanan, serta dokumentasi repositori aset dan SOP."
+    }
+  ],
+  "verifiedAffiliations": [
+    "PT. Teknologi Agung Nusantara",
+    "Internusa Group",
+    "PT Internusa Duta Makmur (IDNET)",
+    "PT Cahaya Solusindo Internusa (CSNET)",
+    "Sakila Printing",
+    "BPVP Banyuwangi",
+    "KarirNex",
+    "MySkill",
+    "Creative SID Academy"
+  ],
+  "operationalContributions": [
+    {
+      "id": "sop-cs-2024",
+      "title": "Restrukturisasi Pelaporan & SOP Customer Service",
+      "year": "2024",
+      "organization": "PT Internusa Duta Makmur (IDNET)",
+      "description": "Memprakarsai restrukturisasi sistem pelaporan, penyusunan Standar Operasional Prosedur (SOP) Customer Service, dan standardisasi verifikasi konfigurasi aktivasi pelanggan baru."
+    },
+    {
+      "id": "jartaplok-2024",
+      "title": "Koordinasi Kesiapan Teknis Tim IDNET — JARTAPLOK",
+      "year": "2024",
+      "organization": "PT Internusa Duta Makmur (IDNET)",
+      "description": "Mengoordinasikan kesiapan teknis tim IDNET dalam menyukseskan Ujian Layanan Jaringan Tetap Lokal (JARTAPLOK) pada tahun 2024."
+    },
+    {
+      "id": "affiliate-live-2025",
+      "title": "Inisiasi Program Affiliate Marketing & Live Streaming OBS",
+      "year": "2025–2026",
+      "organization": "PT. Teknologi Agung Nusantara (Internusa Group)",
+      "description": "Menginisiasi program affiliate marketing beserta manajemen alokasi sampel gratis serta bertugas sebagai Host Live Marketing menggunakan sistem multi-kamera OBS Studio."
+    }
+  ],
+  "softwareTools": [
+    { "name": "Figma", "category": "UI/UX Design", "icon": "/images/tools/Figma.png" },
+    { "name": "Adobe Illustrator", "category": "Vector & Packaging", "icon": "/images/tools/illustrator.svg" },
+    { "name": "Adobe Photoshop", "category": "Photo & Visual", "icon": "/images/tools/photoshop.svg" },
+    { "name": "Lightroom", "category": "Color Grading", "icon": "/images/tools/photoshop-lightroom.svg" },
+    { "name": "Premiere Pro", "category": "Video Editing", "icon": "/images/tools/premiere-pro.svg" },
+    { "name": "Adobe Audition", "category": "Audio Mixing", "icon": "/images/tools/adobe-audition.svg" },
+    { "name": "CapCut", "category": "Reels & TikTok", "icon": "/images/tools/Capcut-icon.png" },
+    { "name": "TikTok Studio", "category": "Live & Content", "icon": "/images/tools/Tiktok Studio.png" },
+    { "name": "Canva", "category": "Social Media", "icon": "/images/tools/Canva.png" },
+    { "name": "WordPress", "category": "Web CMS", "icon": "/images/tools/wordpress.svg" },
+    { "name": "GitHub", "category": "Version Control", "icon": "/images/tools/github.svg" },
+    { "name": "Antigravity AI", "category": "AI Coding & Studio", "icon": "/images/tools/antigravity-icon__full-color.png" }
+  ]
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "id": "packvision-3d",
+    "name": "PackVision 3D — Packaging Dieline & 3D Mockup Studio",
+    "repoName": "Osiverbwi/packvision-3d",
+    "year": "2026",
+    "description": "Generator dieline kemasan 2D parametrik, importer dieline vektor/gambar, studio artwork, dan studio mockup lipat 3D real-time berbasis React, Vite, dan Three.js.",
+    "techStack": [
+      "TypeScript",
+      "React",
+      "Vite",
+      "Three.js"
+    ],
+    "repoUrl": "https://github.com/Osiverbwi/packvision-3d",
+    "demoUrl": "",
+    "thumbnail": "/images/projects/packvision-3d.png",
+    "featured": true
+  },
+  {
+    "id": "kedaipay-demo",
+    "name": "KedaiPay Demo — UMKM Digital Payment & Cafe POS",
+    "repoName": "Osiverbwi/kedaipay-demo",
+    "year": "2026",
+    "description": "Platform Kasir POS & Manajemen Multi-Outlet UMKM dengan 9 Role RBAC terisolasi, Kitchen Display (KDS), Inventory, QRIS + Cash, dan Accounting.",
+    "techStack": [
+      "HTML5",
+      "JavaScript",
+      "Cafe POS",
+      "Digital Payment"
+    ],
+    "repoUrl": "https://github.com/Osiverbwi/kedaipay-demo",
+    "demoUrl": "https://osiverbwi.github.io/kedaipay-demo/",
+    "thumbnail": "/images/projects/kedaipay-demo.png",
+    "featured": true
+  },
+  {
+    "id": "careerfolio-library",
+    "name": "Careerfolio Library — Professional Portfolio Template Library",
+    "repoName": "osiver/careerfolio-library",
+    "year": "2026",
+    "description": "Perpustakaan template portofolio profesional yang skalabel dengan Admin Console, manajemen kategori & profesi, serta integrasi Supabase dan Cloudflare Workers Static Assets.",
+    "techStack": [
+      "TypeScript",
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "Supabase",
+      "Cloudflare Workers"
+    ],
+    "repoUrl": "https://github.com/osiver/careerfolio-library",
+    "demoUrl": "",
+    "thumbnail": "/images/projects/careerfolio-library.jpg",
+    "featured": true,
+    "isPrivate": true
+  }
+]
